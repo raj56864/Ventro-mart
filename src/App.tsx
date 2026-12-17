@@ -1,7 +1,6 @@
 import React from "react";
-import { Home, User, Search, Heart, Star, Phone, ChevronLeft, Plus, Minus, ShoppingCart, Zap, Globe, Package, Layers, Edit, Trash, toast, shareGlobals } from "./appio/ui";
-
-shareGlobals([], ["Bike","Shirt"]);
+import { House as Home, User, Search, Heart, Star, Phone, ChevronLeft, Plus, Minus, ShoppingCart, Zap, Globe, Package, Layers, Pencil as Edit, Trash, Bike, Shirt } from "lucide-react";
+import { toast } from "./toast";
 
 var _zdbPfx = "zdb_" + ((typeof window !== "undefined" && window.__APPIO_APP_ID__) ? window.__APPIO_APP_ID__ + "_" : "");
 var ZapplyDB = (window.ZapplyDB && typeof window.ZapplyDB.load === "function") ? window.ZapplyDB : {

@@ -13,9 +13,11 @@ npm run dev
 
 ## Where things are
 
-- `src/App.tsx`: your app
-- `src/appio/ui.jsx`: the buttons, cards and icons it uses
-- `src/appio/backend.js`: photos and saved data. Orders and bookings still arrive on your Orders page on appio.in.
+- `src/App.tsx`: the storefront and its existing browser-local data fallback
+- `src/toast.tsx`: in-app feedback for actions such as adding a product to the cart
+- `public/manifest.json`: the web app manifest served at `/manifest.json`
+
+This standalone export does not include the Appio backend integration. Data saved by the fallback stays in the current browser and is not sent to the Appio Orders page.
 
 ## Prompt
 
