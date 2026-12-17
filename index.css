@@ -1,0 +1,124 @@
+/* Force light scheme — OS dark-mode preference must not flip backgrounds/forms.
+   Generated apps assume a light canvas; without this, desktop dark users got black bg. */
+:root,html,body{color-scheme:light}
+/* Phase 2: people who turn on Reduce Motion get no animations or transitions. */
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+html,body{background:#ffffff}
+body{margin:0;font-family:Inter,system-ui,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+*{box-sizing:border-box}
+::-webkit-scrollbar{display:none}body{scrollbar-width:none}
+
+/* ═══ SPRING-PHYSICS KEYFRAMES ═══ */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeInUp{0%{opacity:0;translate:0 30px;scale:0.97}60%{opacity:1;translate:0 -4px;scale:1.01}100%{translate:0 0;scale:1}}
+@keyframes fadeInDown{0%{opacity:0;transform:translateY(-20px) scale(0.97)}60%{opacity:1;transform:translateY(3px)}100%{transform:translateY(0) scale(1)}}
+@keyframes fadeInLeft{0%{opacity:0;transform:translateX(-30px) scale(0.97)}60%{opacity:1;transform:translateX(4px)}100%{transform:translateX(0) scale(1)}}
+@keyframes fadeInRight{0%{opacity:0;transform:translateX(30px) scale(0.97)}60%{opacity:1;transform:translateX(-4px)}100%{transform:translateX(0) scale(1)}}
+@keyframes slideUp{0%{translate:0 100%}70%{translate:0 -3%}100%{translate:0 0}}
+@keyframes slideDown{0%{transform:translateY(-100%)}70%{transform:translateY(3%)}100%{transform:translateY(0)}}
+@keyframes scaleIn{0%{opacity:0;transform:scale(0.85)}60%{opacity:1;transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes scaleUp{0%{opacity:0;transform:scale(0.4) rotate(-3deg)}50%{opacity:1;transform:scale(1.06) rotate(1deg)}70%{transform:scale(0.97)}100%{transform:scale(1) rotate(0deg)}}
+@keyframes bounceIn{0%{opacity:0;transform:scale(0.2)}40%{opacity:1;transform:scale(1.12)}60%{transform:scale(0.92)}80%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-5px) rotate(0.5deg)}50%{transform:translateY(-8px) rotate(-0.5deg)}75%{transform:translateY(-3px) rotate(0.3deg)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes countUp{0%{opacity:0;transform:translateY(15px) scale(0.8)}60%{opacity:1;transform:translateY(-2px) scale(1.05)}100%{transform:translateY(0) scale(1)}}
+@keyframes progressFill{0%{width:0;opacity:0.5}50%{opacity:1}100%{width:var(--progress-width,100%)}}
+@keyframes ringFill{from{stroke-dashoffset:var(--ring-circumference,326.73)}to{stroke-dashoffset:var(--ring-offset,0)}}
+@keyframes pulse2{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.6;transform:scale(0.98)}}
+@keyframes wiggle{0%{transform:rotate(0deg)}15%{transform:rotate(-6deg)}30%{transform:rotate(5deg)}45%{transform:rotate(-4deg)}60%{transform:rotate(2deg)}75%{transform:rotate(-1deg)}100%{transform:rotate(0deg)}}
+@keyframes glow{0%,100%{box-shadow:0 0 5px rgba(99,102,241,0.15),0 0 15px rgba(99,102,241,0.05)}50%{box-shadow:0 0 20px rgba(99,102,241,0.35),0 0 40px rgba(99,102,241,0.1)}}
+@keyframes popIn{0%{opacity:0;transform:scale(0) rotate(-10deg)}50%{transform:scale(1.15) rotate(2deg)}70%{transform:scale(0.95) rotate(-1deg)}100%{opacity:1;transform:scale(1) rotate(0deg)}}
+@keyframes slideInUp{0%{opacity:0;transform:translateY(40px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes flipIn{0%{opacity:0;transform:perspective(400px) rotateX(-15deg) translateY(10px)}60%{opacity:1;transform:perspective(400px) rotateX(3deg)}100%{transform:perspective(400px) rotateX(0) translateY(0)}}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:0.8}50%{transform:scale(1.05);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}10%,30%,50%,70%,90%{transform:translateX(-2px)}20%,40%,60%,80%{transform:translateX(2px)}}
+@keyframes gradient{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes ripple{0%{transform:scale(0.8);opacity:1}100%{transform:scale(2.4);opacity:0}}
+@keyframes typewriter{from{width:0}to{width:100%}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes swing{0%{transform:rotate(0deg)}20%{transform:rotate(8deg)}40%{transform:rotate(-6deg)}60%{transform:rotate(3deg)}80%{transform:rotate(-2deg)}100%{transform:rotate(0deg)}}
+@keyframes jelly{0%{transform:scale(1,1)}30%{transform:scale(1.15,0.85)}40%{transform:scale(0.9,1.1)}50%{transform:scale(1.05,0.95)}65%{transform:scale(0.98,1.02)}75%{transform:scale(1.02,0.98)}100%{transform:scale(1,1)}}
+@keyframes slideInRight{0%{opacity:0;transform:translateX(50px)}100%{opacity:1;transform:translateX(0)}}
+
+/* ═══ ANIMATION UTILITY CLASSES ═══ */
+.animate-fade-in{animation:fadeIn 0.5s cubic-bezier(.16,1,.3,1) both}
+.animate-fade-in-up{animation:fadeInUp 0.65s cubic-bezier(.16,1,.3,1) both}
+.animate-fade-in-down{animation:fadeInDown 0.55s cubic-bezier(.16,1,.3,1) both}
+.animate-fade-in-left{animation:fadeInLeft 0.6s cubic-bezier(.16,1,.3,1) both}
+.animate-fade-in-right{animation:fadeInRight 0.6s cubic-bezier(.16,1,.3,1) both}
+.animate-slide-up{animation:slideUp 0.5s cubic-bezier(.16,1,.3,1) both}
+.animate-slide-in-up{animation:slideInUp 0.5s cubic-bezier(.16,1,.3,1) both}
+.animate-slide-in-right{animation:slideInRight 0.5s cubic-bezier(.16,1,.3,1) both}
+.animate-scale-in{animation:scaleIn 0.4s cubic-bezier(.16,1,.3,1) both}
+.animate-scale-up{animation:scaleUp 0.6s cubic-bezier(.16,1,.3,1) both}
+.animate-bounce-in{animation:bounceIn 0.7s cubic-bezier(.16,1,.3,1) both}
+.animate-pop-in{animation:popIn 0.5s cubic-bezier(.16,1,.3,1) both}
+.animate-flip-in{animation:flipIn 0.6s cubic-bezier(.16,1,.3,1) both}
+.animate-float{animation:float 4s ease-in-out infinite}
+.animate-breathe{animation:breathe 3s ease-in-out infinite}
+.animate-shimmer{background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);background-size:200% 100%;animation:shimmer 1.8s ease-in-out infinite}
+.animate-count-up{animation:countUp 0.7s cubic-bezier(.16,1,.3,1) both}
+.animate-progress-fill{animation:progressFill 1.2s cubic-bezier(.16,1,.3,1) 0.3s both}
+.animate-wiggle{animation:wiggle 0.8s ease-in-out}
+.animate-shake{animation:shake 0.5s ease-in-out}
+.animate-swing{animation:swing 1s ease-in-out}
+.animate-jelly{animation:jelly 0.7s ease both}
+.animate-glow{animation:glow 2.5s ease-in-out infinite}
+.animate-gradient{background-size:200% 200%;animation:gradient 3s ease infinite}
+.animate-ripple{animation:ripple 0.6s ease-out}
+
+/* ═══ STAGGERED DELAYS ═══ */
+.delay-75{animation-delay:75ms}
+.delay-100{animation-delay:0.1s}
+.delay-150{animation-delay:0.15s}
+.delay-200{animation-delay:0.2s}
+.delay-300{animation-delay:0.3s}
+.delay-400{animation-delay:0.4s}
+.delay-500{animation-delay:0.5s}
+.delay-600{animation-delay:0.6s}
+.delay-700{animation-delay:0.7s}
+.delay-800{animation-delay:0.8s}
+.delay-1000{animation-delay:1s}
+
+/* ═══ INTERACTIVE MICRO-ANIMATIONS ═══ */
+button,a,[role="button"]{transition:all 0.25s cubic-bezier(.16,1,.3,1)}
+button:active,[role="button"]:active{scale:0.95;transition-duration:0.1s}
+button:hover,[role="button"]:hover{translate:0 -1px}
+
+/* ═══ AUTO ENTRANCE ANIMATIONS ═══ */
+/* These animations and the button hover/press use the separate translate/scale properties, not transform. A transform here
+   replaced the app's own Tailwind transform, so a nav centred with left-1/2 -translate-x-1/2 sat half off screen (Haiku salon app, 2026-12-12). */
+nav,[class*="fixed bottom"]{animation:slideUp 0.5s cubic-bezier(.16,1,.3,1) both;animation-delay:0.5s}
+[class*="rounded-2xl"],[class*="rounded-3xl"]{animation:fadeInUp 0.55s cubic-bezier(.16,1,.3,1) both}
+
+/* ═══ HOVER EFFECTS ═══ */
+.hover-lift{transition:all 0.3s cubic-bezier(.16,1,.3,1)}.hover-lift:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,0.08)}
+.hover-glow:hover{box-shadow:0 0 20px rgba(99,102,241,0.25)}
+.hover-scale{transition:transform 0.25s cubic-bezier(.16,1,.3,1)}.hover-scale:hover{transform:scale(1.03)}
+
+/* ═══ GLASS MORPHISM ═══ */
+.glass{background:rgba(26,26,26,0.8);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.08)}
+.glass-dark{background:rgba(15,15,15,0.85);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,0.06)}
+.glass-card{background:rgba(26,26,30,0.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.08);box-shadow:0 8px 32px rgba(0,0,0,0.3)}
+
+/* ═══ PREMIUM SURFACES ═══ */
+.surface-raised{background:#1a1a1a;box-shadow:0 4px 12px rgba(0,0,0,0.4)}
+.surface-inset{background:#111111;box-shadow:inset 2px 2px 6px rgba(0,0,0,0.3)}
+.surface-gradient{background:linear-gradient(135deg,rgba(26,26,30,0.95) 0%,rgba(17,17,17,0.9) 100%)}
+
+/* ═══ TEXT GRADIENTS ═══ */
+.text-gradient{background:linear-gradient(135deg,#6366f1,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.text-gradient-warm{background:linear-gradient(135deg,#f59e0b,#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.text-gradient-cool{background:linear-gradient(135deg,#06b6d4,#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ═══ PREMIUM BORDERS ═══ */
+.border-gradient{border:2px solid transparent;background-clip:padding-box;position:relative}
+.border-gradient::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:linear-gradient(135deg,#6366f1,#8b5cf6,#a78bfa);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+
+/* ═══ DOT PATTERN & NOISE ═══ */
+.pattern-dots{background-image:radial-gradient(circle,rgba(99,102,241,0.08) 1px,transparent 1px);background-size:20px 20px}
+.pattern-grid{background-image:linear-gradient(rgba(99,102,241,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,0.04) 1px,transparent 1px);background-size:24px 24px}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
